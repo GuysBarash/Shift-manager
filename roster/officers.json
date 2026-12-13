@@ -1,0 +1,122 @@
+{
+  "_comment": "EXAMPLE officer config (fictional).",
+  "input": "output/דוגמה - סבב פסח.xlsx",
+  "sheet": "מכלול כללי חדש",
+  "output_dir": "output",
+  "output_pattern": "{label}.xlsx",
+  "layout": {
+    "date_row": 2,
+    "name_col": "E",
+    "role_col": "D",
+    "window_first_col": "F",
+    "window_last_col": "CP",
+    "people_row_range": [
+      6,
+      40
+    ]
+  },
+  "marks": {
+    "vacation": "X",
+    "duty": "V",
+    "absent_fill": "FFB7B7B7"
+  },
+  "roles": {
+    "פיקוד": {
+      "members": [
+        "זאב ז'בוטינסקי",
+        "ברל כצנלסון"
+      ],
+      "required": 1
+    },
+    "קמבצ": {
+      "members": [
+        "נחום סוקולוב",
+        "מנחם אוסישקין",
+        "משה קול",
+        "יוסף שפרינצק",
+        "קדיש לוז"
+      ],
+      "required": 2
+    },
+    "קמן": {
+      "members": [
+        "אליעזר קפלן",
+        "בכור שלום שטרית",
+        "פרץ ברנשטיין",
+        "אליהו אלישר"
+      ],
+      "required": 2,
+      "pairs": [
+        [
+          "אליעזר קפלן",
+          "בכור שלום שטרית"
+        ],
+        [
+          "פרץ ברנשטיין",
+          "אליהו אלישר"
+        ]
+      ],
+      "hard_minimum": 1
+    }
+  },
+  "cycle_days": 14,
+  "off_days": 7,
+  "weights": {
+    "understaffed": 10000,
+    "pair_split": 500,
+    "exception": 100
+  },
+  "protect_rows": [
+    13,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "solver": {
+    "time_limit_seconds": 60,
+    "workers": 8,
+    "seed": 1
+  },
+  "no_travel_dates": [
+    "02/04"
+  ],
+  "no_change_on": [
+    "Saturday"
+  ],
+  "no_change_exempt": [],
+  "strict_from": "10/04",
+  "_strict_note": "7-on/7-off rotation starts after Passover; before it officers are free (all-hands BEFORE the vacation, home during it).",
+  "early": {
+    "min_block": 3,
+    "max_home": 30
+  },
+  "holiday_exclusive": [
+    [
+      "01/04",
+      "02/04"
+    ],
+    [
+      "07/04",
+      "08/04"
+    ]
+  ],
+  "no_duty_minimum_dates": [
+    "19/03",
+    "20/03",
+    "21/03",
+    "22/03"
+  ],
+  "_no_duty_note": "Days every קמן is deliberately home before the vacation; the never-0 floor does not apply there."
+}

@@ -46,5 +46,17 @@ next-env.d.ts
 
 .vercel
 .env*
+!.env.local.example
 .vercel-token
 .supabase-token
+
+# --- real roster data — kept locally, never committed ---
+private/
+shift-plan-simulation.xlsx
+shifts-debug-*.json
+
+# python + solver artifacts
+__pycache__/
+*.pyc
+roster/output/
+roster/logs/

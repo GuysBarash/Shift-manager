@@ -1,10 +1,10 @@
 /**
- * Phone numbers always read as 0524-8959-25, whatever was typed.
+ * Phone numbers always read as 0501-2345-67, whatever was typed.
  *
  * Separators in the input are thrown away and regrouped, so every one of these
  * gives the same result:
  *
- *   0524895925      0524-895925      0524-895-925      0524-8959-25
+ *   0501234567      0501-234567      0501-234-567      0501-2345-67
  *
  * The grouping is fixed rather than derived from the number's length: four
  * digits, then whatever is in the middle, then the last two.

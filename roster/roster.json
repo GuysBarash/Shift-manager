@@ -1,0 +1,190 @@
+{
+  "_comment": "EXAMPLE vacation-solver config. Fictional politicians over a Passover window; see roster/README.md. Real config lives outside git.",
+  "people": [
+    {
+      "row": 18,
+      "role": "סמב\"צ",
+      "name": "דוד בן-גוריון",
+      "restrictions": []
+    },
+    {
+      "row": 19,
+      "role": "סמב\"צ",
+      "name": "לוי אשכול",
+      "restrictions": [
+        {
+          "mark": "duty",
+          "from": "25/03",
+          "to": "26/03"
+        }
+      ]
+    },
+    {
+      "row": 20,
+      "role": "סמב\"צ",
+      "name": "גולדה מאיר",
+      "restrictions": []
+    },
+    {
+      "row": 21,
+      "role": "סמב\"צ",
+      "name": "משה שרת",
+      "restrictions": [
+        {
+          "mark": "vacation",
+          "from": "06/05",
+          "to": "09/05"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "role": "סמב\"צ",
+      "name": "מנחם בגין",
+      "restrictions": []
+    },
+    {
+      "row": 23,
+      "role": "סמב\"צ",
+      "name": "יצחק רבין",
+      "restrictions": []
+    },
+    {
+      "row": 24,
+      "role": "סמב\"צ",
+      "name": "שמעון פרס",
+      "restrictions": [
+        {
+          "mark": "duty",
+          "from": "02/05",
+          "to": "03/05"
+        }
+      ]
+    },
+    {
+      "row": 25,
+      "role": "סמב\"צ",
+      "name": "משה דיין",
+      "restrictions": []
+    },
+    {
+      "row": 26,
+      "role": "סמב\"צ",
+      "name": "יגאל אלון",
+      "restrictions": []
+    },
+    {
+      "row": 27,
+      "role": "סמב\"צ",
+      "name": "אבא אבן",
+      "restrictions": []
+    },
+    {
+      "row": 28,
+      "role": "אש",
+      "name": "פנחס ספיר",
+      "restrictions": [
+        {
+          "mark": "vacation",
+          "from": "17/05",
+          "to": "18/05"
+        }
+      ]
+    },
+    {
+      "row": 29,
+      "role": "אש",
+      "name": "ישראל גלילי",
+      "restrictions": []
+    },
+    {
+      "row": 30,
+      "role": "מודיעין",
+      "name": "זלמן שזר",
+      "restrictions": []
+    },
+    {
+      "row": 31,
+      "role": "מודיעין",
+      "name": "יצחק בן-צבי",
+      "restrictions": []
+    },
+    {
+      "row": 32,
+      "role": "סמב\"צ",
+      "name": "חיים ויצמן",
+      "restrictions": []
+    }
+  ],
+  "coverage_pairs": {
+    "intel": {
+      "members": [
+        "זלמן שזר",
+        "יצחק בן-צבי"
+      ],
+      "applies": "always"
+    },
+    "fire": {
+      "members": [
+        "פנחס ספיר",
+        "ישראל גלילי"
+      ],
+      "applies": "always"
+    }
+  },
+  "late_arrival": [
+    "זלמן שזר"
+  ],
+  "equality_exempt": [
+    "זלמן שזר"
+  ],
+  "inverse_pairs": [],
+  "rules": {
+    "min_duty": 5,
+    "prefer_duty": 6,
+    "min_vacation_block": 4,
+    "max_vacation_block": 7,
+    "min_vacation_block_floor": 3,
+    "min_base_block": 3,
+    "max_base_block": 9,
+    "max_base_block_ceiling": 12,
+    "max_departures_per_day": 3,
+    "allow_short_days": 0,
+    "no_change_on": [
+      "Saturday"
+    ],
+    "no_change_exempt": [],
+    "mentoring": [],
+    "no_travel_dates": [
+      "02/04"
+    ],
+    "short_base_ok_dates": [],
+    "no_duty_minimum_dates": [],
+    "holiday_exclusive": [
+      [
+        "01/04",
+        "02/04"
+      ],
+      [
+        "07/04",
+        "08/04"
+      ]
+    ],
+    "early_relax": {
+      "until": "05/04",
+      "min_block": 3,
+      "min_duty": 4
+    }
+  },
+  "variants": {
+    "דוגמה": {
+      "label": "דוגמה - סבב פסח",
+      "rules": {
+        "min_base_block": 3
+      },
+      "solver": {
+        "seed": 1
+      }
+    }
+  }
+}

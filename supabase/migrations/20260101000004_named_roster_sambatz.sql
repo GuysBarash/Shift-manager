@@ -4,7 +4,7 @@
 -- creating one. "sambatz" marks who can actually be assigned to shifts
 -- (the paint palette on the shifts page only lists sambatz=true people);
 -- everyone else is roster-only (e.g. for visibility/off-time later).
--- גיא ברש is seeded as the sole admin (is_admin), which gates the
+-- The admin (is_admin) is seeded elsewhere; it gates the
 -- sambatz toggle on the People page.
 
 -- Loosen these two FKs to match shifts.assigned_to's existing
@@ -26,30 +26,5 @@ drop policy "demo_profiles_insert_all" on public.profiles;
 
 delete from public.profiles;
 
-insert into public.profiles (id, full_name, sambatz, is_admin) values
-  (gen_random_uuid(), 'רואי בוקריס', false, false),
-  (gen_random_uuid(), 'יואב רוזנברג', false, false),
-  (gen_random_uuid(), 'רועי ארביב', false, false),
-  (gen_random_uuid(), 'איתי שקד', false, false),
-  (gen_random_uuid(), 'תומי פטמן', false, false),
-  (gen_random_uuid(), 'ליאור בן שושן', false, false),
-  (gen_random_uuid(), 'ניר מזרחי', false, false),
-  (gen_random_uuid(), 'נדב מינסקי', false, false),
-  (gen_random_uuid(), 'אילן סימון', false, false),
-  (gen_random_uuid(), 'אופיר ביגאוי', false, false),
-  (gen_random_uuid(), 'גיא מנחם', false, false),
-  (gen_random_uuid(), 'אורי מויאל', false, false),
-  (gen_random_uuid(), 'עומר גדיש', true, false),
-  (gen_random_uuid(), 'יניר מזרחי', true, false),
-  (gen_random_uuid(), 'ידידה פויכטנגר', true, false),
-  (gen_random_uuid(), 'אורן הירשהורן', true, false),
-  (gen_random_uuid(), 'גיא ברש', true, true),
-  (gen_random_uuid(), 'אלון קלנגל', true, false),
-  (gen_random_uuid(), 'אביב אגוזי', true, false),
-  (gen_random_uuid(), 'יפית בלגזאל', true, false),
-  (gen_random_uuid(), 'אילון אביאור', true, false),
-  (gen_random_uuid(), 'חיים כהן', true, false),
-  (gen_random_uuid(), 'עזרא פינקל', true, false),
-  (gen_random_uuid(), 'אלישיב מרמור', true, false),
-  (gen_random_uuid(), 'יאיר נגר', true, false),
-  (gen_random_uuid(), 'נריה יעקב', true, false);
+-- Roster is seeded from supabase/seed.sql (example) or a local private seed,
+-- NOT inline here, so this migration carries no personal data.

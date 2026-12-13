@@ -58,7 +58,7 @@ FIRST_DATA_ROW = 6
 # explicit correction: not-X-and-not-V is the same as X (at home).
 BASE_MARK = "V"
 
-DOCKER_EXE = r"C:\Users\Barash\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe"
+DOCKER_EXE = r"docker"
 DB_CONTAINER = "supabase_db_shift-manager"
 
 

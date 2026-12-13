@@ -73,7 +73,7 @@ If nothing else is uncommitted, skip the stash/pop — just deploy.
 
 Don't take a clean deploy log as proof it works. Check the live site:
 ```bash
-curl -s https://shift-manager-psi-mauve.vercel.app/
+curl -s https://<your-app>.vercel.app/
 ```
 or open it and exercise the actual feature you changed. For anything auto-assign related, painting/undo/discard test edits on the live grid rather than trusting the algorithm ran — see prior sessions' pattern of live paint → verify → discard.
 
@@ -91,8 +91,7 @@ or open it and exercise the actual feature you changed. For anything auto-assign
 
 ## Known gotchas
 
-- **Local Supabase (Docker) is broken and has been all session.** Don't try to fix it or run `npm run dev` against it. Verify against the **hosted** DB and the **live** deployment instead.
-- **`.env.local` points at `127.0.0.1:54321`** — a local dev server won't reach the real DB. Not a bug, just don't rely on it.
+- **`.env.local` may point at the hosted DB.** For local work use `npx supabase start` and `.env.development.local` (see `README.md`).
 - **Secrets you don't have** (Google service account key, `SUPABASE_SERVICE_ROLE_KEY`, etc.) can't be fetched by you — ask the user to paste them, then set via:
   ```bash
   printf '%s' "the-value" | npx vercel env add VAR_NAME production --token="$TOK"

@@ -2,7 +2,7 @@
  * Offline run of the real shift planner, with an Excel file as the output.
  *
  *   node scripts/simulate-shifts.ts
- *   node scripts/simulate-shifts.ts --from 2026-10-01 --shift 6 --stagger 3
+ *   node scripts/simulate-shifts.ts --from 2026-04-01 --shift 6 --stagger 3
  *
  * Imports `src/lib/shift-plan.ts` directly — the same code the app runs, not a
  * copy. Nothing here touches Supabase, so a plan can be inspected in Excel
@@ -26,20 +26,21 @@ import {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-const ROSTER = "C:/Users/Barash/Documents/Roster/output/סבב ג - בית מינ 4 - מומלץ.xlsx";
+// Defaults to the bundled example roster (fictional names, a Passover window)
+// so anyone can run this with no real data. Point at a real workbook with
+//   node scripts/simulate-shifts.ts --roster "<path>"
+// or the ROSTER env var. Passing no --include plans everyone in the sheet.
+const ROSTER = arg("--roster") ?? process.env.ROSTER
+  ?? resolve(HERE, "..", "examples", "roster-passover-filled.xlsx");
 const OUT = resolve(HERE, "..", "shift-plan-simulation.xlsx");
 
-// The shift pool: every sambatz profile in the app, which is מבצעים + אש +
-// מודיעין. Anyone with no days at base in the roster simply drops out.
-const SAMBATZ = [
-  "עומר גדיש", "יניר מזרחי", "ידידה פויכטנגר", "אורן הירשהורן", "גיא ברש",
-  "אלון קלנגל", "אביב אגוזי", "שקד פפר", "יפית בלגזאל", "אילון אביאור",
-  "חיים כהן", "עזרא פינקל", "אלישיב מרמור", "יאיר נגר", "נריה יעקב",
-];
+// Optional explicit shift pool (comma-separated) via --include; otherwise every
+// person in the sheet takes shifts.
+const includeArg = arg("--include");
+const SAMBATZ: string[] | undefined = includeArg ? includeArg.split(",").map((x) => x.trim()) : undefined;
 
-// The duty window. Earlier dated columns in the workbook are the run-up, and
-// carry presence but no shifts.
-const WINDOW_START = "2026-09-14";
+// Duty window start; defaults to the first dated column in the workbook.
+const WINDOW_START = arg("--window-start") ?? null;
 
 function arg(flag: string): string | null {
   const i = process.argv.indexOf(flag);
@@ -126,13 +127,12 @@ function issuesSheet(result: PlanResult): XLSX.WorkSheet {
 function main(): void {
   const shiftHours = Number(arg("--shift") ?? 6);
   const staggerHours = Number(arg("--stagger") ?? 3);
-  const from = arg("--from") ?? WINDOW_START;
-
   const ws = readRosterWorkbook(readFileSync(ROSTER));
   const range = rosterRange(ws);
+  const from = arg("--from") ?? WINDOW_START ?? range.start;
   const to = arg("--to") ?? range.end;
 
-  const opts = { shiftHours, staggerHours, include: SAMBATZ };
+  const opts = SAMBATZ ? { shiftHours, staggerHours, include: SAMBATZ } : { shiftHours, staggerHours };
   const people = extractPresence(ws, opts);
   const slots = buildSlots(from, to, opts);
   const result = planShifts(people, slots, [], opts);

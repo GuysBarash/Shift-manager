@@ -1,0 +1,62 @@
+{
+ "_comment": "How the spreadsheet is laid out and how the solver runs. Nothing here names a person. Paths are relative to this file.",
+ "workbook": {
+  "input": "input/baseline.xlsx",
+  "sheet": "מכלול כללי חדש",
+  "output_dir": "output",
+  "log_dir": "logs",
+  "output_pattern": "{label}.xlsx"
+ },
+ "layout": {
+  "_comment": "Excel coordinates. Columns are letters, rows are numbers. people_row_range is only the band to scan for names - who is actually scheduled is the people[] list in roster.json, matched by name.",
+  "date_row": 2,
+  "holiday_row": 5,
+  "role_col": "D",
+  "name_col": "E",
+  "grid_first_col": "F",
+  "window_first_col": "F",
+  "window_last_col": "CP",
+  "holiday_col_ranges": [
+   [
+    "T",
+    "U"
+   ],
+   [
+    "Y",
+    "AH"
+   ]
+  ],
+  "people_row_range": [
+   6,
+   40
+  ]
+ },
+ "marks": {
+  "_comment": "absent_fill is a cell background that means the person is not in the unit at all. It counts exactly like a vacation mark, whatever the cell contains.",
+  "vacation": "X",
+  "duty": "V",
+  "absent_fill": "FFB7B7B7"
+ },
+ "weights": {
+  "_comment": "Objective weights. coverage dominates everything else.",
+  "coverage": 1000000,
+  "duty_ratio": 600,
+  "vacation_balance": 250,
+  "holiday_balance": 150,
+  "mixing": 25,
+  "block_count": 35,
+  "understaffed": 40,
+  "short_home_blocks": 50000,
+  "overstaffed": 1500,
+  "long_base_blocks": 50000
+ },
+ "solver": {
+  "_comment": "mixing_mode: 'daily' is the full model and what final runs should use. 'off' drops the pairwise mixing term - half the variables - and proves optimality on head-count, rule-bends and home time in seconds; use it to explore a new rule set. 'two_phase' exists but measured worse than 'daily': pinning pass 1 traps the fairness terms. Quality plateaus at about 45s, so a bigger budget buys nothing.",
+  "time_limit_seconds": 60,
+  "workers": 8,
+  "seed": 0,
+  "mixing_mode": "daily",
+  "phase2_seconds": 20,
+  "phase2_mixing_boost": 200
+ }
+}

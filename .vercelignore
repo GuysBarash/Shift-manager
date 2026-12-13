@@ -1,0 +1,12 @@
+# Keep the Vercel upload to the Next app only. None of these are build inputs;
+# private/ holds real roster data that must never ship. Paths are root-anchored
+# so they don't accidentally match src/lib/supabase etc.
+/private/
+/roster/
+/examples/
+/docs/
+/scripts/
+/supabase/
+/shift-plan-simulation.xlsx
+/shifts-debug-*.json
+*.bak

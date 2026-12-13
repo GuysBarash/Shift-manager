@@ -1,10 +1,8 @@
 import { google } from "googleapis";
 
-// The shared roster spreadsheet both the "משיכה מ-Drive" button and the
-// hourly cron read from.
-// TODO: move to an env var if this ever needs to differ per deployment —
-// for now it's the one link the group actually uses.
-const SHEET_ID = "1lX6pvvlMfM42cMYCP8O1pmRlwGud9z1eBVXdvYUBUTg";
+// The roster spreadsheet the "משיכה מ-Drive" button and the daily cron read
+// from. Env var only: the repo is public and the sheet holds real names.
+const SHEET_ID = process.env.ROSTER_SHEET_ID;
 export const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 // Server-side only (not the browser) specifically to dodge CORS — Google
@@ -29,7 +27,7 @@ async function fetchViaServiceAccount(email: string, rawKey: string): Promise<Ar
   });
   const drive = google.drive({ version: "v3", auth });
   const res = await drive.files.export(
-    { fileId: SHEET_ID, mimeType: XLSX_MIME },
+    { fileId: SHEET_ID!, mimeType: XLSX_MIME },
     { responseType: "arraybuffer" }
   );
   return res.data as ArrayBuffer;
@@ -60,6 +58,7 @@ async function fetchViaPublicExport(): Promise<ArrayBuffer> {
 export async function fetchRosterWorkbook(): Promise<ArrayBuffer> {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const key = process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY;
+  if (!SHEET_ID) throw new Error("לא הוגדר ROSTER_SHEET_ID (מזהה הגיליון ב-Google Sheets).");
 
   try {
     return email && key ? await fetchViaServiceAccount(email, key) : await fetchViaPublicExport();
